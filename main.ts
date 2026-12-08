@@ -16,6 +16,10 @@ function main(): void {
   if (text.includes("http") || text.includes("://")) {
     throw new Error("Sentence must not contain a link.");
   }
+  // One sentence only: no line breaks, and exactly one sentence-ending mark.
+  if (/\n|\r/.test(text) || (text.match(/[.!?]/g) ?? []).length !== 1) {
+    throw new Error("Sentence must be a single sentence.");
+  }
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
   // Single line, no trailing newline, so the file is exactly the sentence.
